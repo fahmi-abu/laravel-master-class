@@ -12,7 +12,7 @@ class Favorite extends Model
         'title',
         'poster_path',
         'vote_average',
-        'release_year',
+        'release_date',
         'watched',
     ];
 

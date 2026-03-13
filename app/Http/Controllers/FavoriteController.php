@@ -19,9 +19,10 @@ class FavoriteController extends Controller
     public function store(int $movieId)
     {
         $movie       = $this->tmdb->getMovieDetails($movieId);
-        $releaseYear = isset($movie['release_date'])
+        //dd($movie['release_date']);
+        /* $releaseYear = isset($movie['release_date'])
             ? (int) substr($movie['release_date'], 0, 4)
-            : null;
+            : null; */
 
         auth()->user()->favorites()->firstOrCreate(
             ['movie_id' => $movieId],
@@ -29,7 +30,7 @@ class FavoriteController extends Controller
                 'title'        => $movie['title'] ?? 'Unknown',
                 'poster_path'  => $movie['poster_path'] ?? null,
                 'vote_average' => $movie['vote_average'] ?? null,
-                'release_year' => $releaseYear,
+                'release_date' => $movie['release_date'],
             ]
         );
 

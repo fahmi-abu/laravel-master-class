@@ -1,4 +1,4 @@
-<div class="bg-white rounded-lg shadow hover:shadow-lg transition overflow-hidden">
+<div class="bg-white rounded-lg shadow hover:shadow-lg transition overflow-hidden w-full">
     <a href="{{ route('movies.show', $movie['id']) }}">
         @if(!empty($movie['poster_path']))
             <img
